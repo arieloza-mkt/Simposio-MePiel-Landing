@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { NAV_LINKS } from "@/lib/constants";
 import { useTheme } from "@/lib/theme-provider";
@@ -185,6 +186,19 @@ export function TopNav({ editions }: { editions?: { ordinal: string }[] }) {
                 </a>
               );
             })}
+            <Link
+              href="/transmision"
+              className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-sm transition-all duration-300 ${
+                overDarkHero
+                  ? "text-white/70 hover:bg-white/10 hover:text-white"
+                  : "text-fg hover:bg-accent/10 hover:text-accent"
+              }`}
+            >
+              Transmisión
+              <span className="rounded-full bg-live px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase leading-none tracking-wider text-white">
+                LIVE
+              </span>
+            </Link>
           </nav>
 
             <button
@@ -336,6 +350,16 @@ export function TopNav({ editions }: { editions?: { ordinal: string }[] }) {
               </a>
             );
           })}
+          <Link
+            href="/transmision"
+            onClick={closeMenu}
+            className="flex items-center gap-3 py-3 font-display text-[clamp(30px,8.5vw,48px)] uppercase text-white transition-colors hover:text-accent"
+          >
+            Transmisión
+            <span className="rounded-full bg-live px-2 py-1 font-mono text-xs font-bold uppercase leading-none tracking-wider text-white">
+              LIVE
+            </span>
+          </Link>
         </div>
       </div>
     </header>

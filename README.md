@@ -18,6 +18,21 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Transmisión privada
+
+La transmisión vive en `/transmision`. Comparte esa URL con los invitados.
+
+Variables de entorno:
+
+- `STREAM_USER`: usuario compartido por los viewers.
+- `STREAM_PASSWORD`: contraseña compartida por los viewers.
+- `STREAM_URL`: URL de embed HTTPS del reproductor. Por defecto usa el embed de Owncast de `computer-change-precise-reached.trycloudflare.com`.
+- `AUTH_SECRET`: mismo secreto usado por el panel admin, para firmar la cookie.
+
+La sesión dura 12 horas. Sin `STREAM_USER` o `STREAM_PASSWORD`, el acceso queda cerrado.
+
+Este login protege `/transmision`, no la URL directa de Owncast. Para bloquear la URL directa, configura autenticación en Owncast o Cloudflare Access.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

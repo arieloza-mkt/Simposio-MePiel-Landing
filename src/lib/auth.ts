@@ -1,7 +1,7 @@
 const COOKIE_NAME = "simposio_admin";
 const SESSION_DAYS = 7;
 
-async function hmac(payload: string): Promise<string> {
+export async function hmac(payload: string): Promise<string> {
   const secret =
     process.env.AUTH_SECRET ?? "dev-only-secret-cambiar-en-produccion";
   const key = await crypto.subtle.importKey(
